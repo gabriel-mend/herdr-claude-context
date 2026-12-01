@@ -13,9 +13,11 @@ The chevron in the header **minimizes** the section to just its title, and expan
 
 ## How it works
 
-Each row is one Claude agent. The bar shows how full its context window is (its colour changes at 60% and again at 85%), and **compact** frees up space. In this example, the first agent has used 6% of its window; the other chat titles are blurred.
+Each row is one Claude agent. The bar shows how full its context window is (its colour changes at 60% and again at 85%), and **compact** frees up space.
 
-<p align="center"><img src="cover-context.png" width="420" alt="Context section: one row per agent with usage bar and compact button (other chat titles blurred)"></p>
+<p align="center"><img src="banner-context.png" width="100%" alt="Agent Context: three example agents with context usage bars and compact buttons"></p>
+
+<p align="center"><sub>Illustration with sample data.</sub></p>
 
 ## The Claude mods
 
