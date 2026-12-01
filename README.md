@@ -1,5 +1,3 @@
-<p align="center"><img src="cover-context.png" width="420" alt="Context section: one row per agent with usage bar and compact button (other chat titles blurred)"></p>
-
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-context logo"></p>
 
 # herdr-claude-context
@@ -12,6 +10,12 @@ A Herdr.app sidebar mod showing the **context-window usage of your Claude Code a
 - Works across account profiles created by [herdr-claude-accounts](https://github.com/gabriel-mend/herdr-claude-accounts) (optional).
 
 The chevron in the header **minimizes** the section to just its title, and expands it back to its previous height. It resizes the mod's own layout block, so the block needs `"min": 42`.
+
+## How it works
+
+Each row is one Claude agent. The bar shows how full its context window is (its colour changes at 60% and again at 85%), and **compact** frees up space. In this example, the first agent has used 6% of its window; the other chat titles are blurred.
+
+<p align="center"><img src="cover-context.png" width="420" alt="Context section: one row per agent with usage bar and compact button (other chat titles blurred)"></p>
 
 ## The Claude mods
 
@@ -76,7 +80,7 @@ Add it as a block in a personal layout (shipped layouts are read-only: `layout.c
 { "id": "claude-context", "type": "block", "size": { "weight": 1 }, "min": 42, "content": { "mod": "claude-context" } }
 ```
 
-## How it works
+## Under the hood
 
 `ctx.py` reads the last assistant `usage` of each live session in `<profile>/projects/*/<sessionId>.jsonl` (input + cache tokens), or `postTokens` of the latest `compact_boundary` right after a compaction. Agents are matched to sessions by title, then by working directory. The window is 200k, or 1M when usage exceeds 200k or the model is `[1m]`.
 
