@@ -1,4 +1,4 @@
-<p align="center"><img src="cover.png" width="420" alt="Context section: one row per agent with usage bar and compact button (other chat titles blurred)"></p>
+<p align="center"><img src="cover-context.png" width="420" alt="Context section: one row per agent with usage bar and compact button (other chat titles blurred)"></p>
 
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-context logo"></p>
 
