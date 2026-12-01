@@ -1,6 +1,6 @@
 import json, os, subprocess, sys, tempfile, unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mods", "claude-context")
 
 
 def assistant(inp, create=0, read=0, model="claude-sonnet", **extra):

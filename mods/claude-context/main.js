@@ -57,19 +57,6 @@ export default class ClaudeContext extends View {
     return byTitle[0] || null;
   }
 
-  acct(args, cx, then) {
-    cx.spawn(async (cx) => {
-      try {
-        const r = await exec("python3", [appHome() + "/mods/agent-context/acct.py", ...args], { timeout: 15000 });
-        if (r.code !== 0) throw new Error(r.stderr || r.stdout);
-        if (then) then(JSON.parse(r.stdout));
-      } catch (e) {
-        this.error = "account: " + String(e).slice(0, 160);
-      }
-      this.refresh(cx);
-    });
-  }
-
   compact(a, used, cx) {
     this.compacting[a.address] = { at: Date.now(), used };
     cx.notify();
